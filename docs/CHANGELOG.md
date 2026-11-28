@@ -11,6 +11,8 @@
 - Tutorial: fixed the highlight on the Settings tour step. It used to cut through the middle of the Account card while the text was about the tabs. It now frames the whole list of settings tabs, and the cursor points at it while the tabs flip.
 - Tutorial: fixed the tour stopping when taking a screenshot. The tour no longer swallows the Print key and the modifier keys, and it takes the keyboard back when the window becomes active again after the screenshot tool closes.
 - Fixed: removed the QML warnings Binding loop detected for property duration from the firework, meteor and star flash effects. The waiting time is now set when each cycle starts instead of being bound to a value that the same cycle changes.
+- Release: fixed the Linux test that stopped the release with the message that the executable did not write the tutorial sound file. The test was still looking for the old OGG file and now looks for the WAV file, whatever the cache name is.
+- Build: removed the PyInstaller warning QML plugin binary qmlassetdownloaderprivateplugin does not exist from the Linux, Windows and iNir Admin builds. It came from an optional PySide6 module that is not shipped in the wheels and that the app does not use, so the build now keeps it out of the log.
 - Release: bumped the app and updater to 8.6.2.
 
 ## 8.6.1
