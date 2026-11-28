@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.6.3
+- Tutorial: fixed the app freezing with the processor and memory at 100% when the tour opens the Appearance tab. Every effect card in the animated background list used to start its own live preview at once, so dozens of moving scenes ran together. A card now plays its preview only while the pointer is over it or while it is the selected effect, and the others show a still icon.
+- Tutorial: fixed the highlight frame and the cursor landing away from the thing they point at. The cursor position was worked out only once, before the settings window finished opening, so it stayed at the old place. The cursor and the frame now follow their target all the time, and the frame keeps up with it quickly instead of lagging behind.
+- Fixed: removed the flood of QML warnings Binding loop detected for property from and to in the meteor effect (MovieWidget.qml). A meteor now moves with one progress value from 0 to 1, so nothing in the animation depends on the value that the same animation changes.
+- Release: bumped the app and updater to 8.6.3.
+
 ## 8.6.2
 - Tutorial: fixed the tutorial sounds not playing on Linux and Windows. Sounds used to go through a shell script and a very long command line, which Windows rejects for the longer sounds and which gave no clue on Linux when it failed. The app now writes the sound file and starts the player itself, with no shell involved.
 - Tutorial: if the first player fails, the app tries the next one automatically. On Linux the order is mpv, pw-play, paplay and ffplay, and on Windows the bundled mpv is used. Every attempt is written to wrapper.log, so a silent sound can be traced.
