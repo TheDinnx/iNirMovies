@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.6.4
+- Admin: cover and channel images in the music list and the add form now show whole and transparent, the way channel logos look in the app. They are no longer cropped to a filled square, and the tinted box shows only while no image is loaded.
+- Music: the music button now always shows next to the cast button instead of hiding when no songs were assigned or the audio module was missing. With no songs the window says so, and when the audio module is missing it explains that.
+- Music: fixed "Music playback is not available in this build because the audio module is missing". The app was built with PySide6-Essentials only, which has no audio module. The build now also installs PySide6-Addons, the Linux workflow gets the sound libraries it needs, and the Arch package depends on libpulse.
+- Music: you can now add your own songs from your device with the plus button in the music window, and remove them with the trash button. They are kept on the device and play together with the songs from the admin panel.
+- Admin: a new command named Own songs in the Restrictions page lets you allow or block adding own songs for everyone or for one device. Turning off Music still hides everything.
+- Release: bumped the app and updater to 8.6.4.
+
 ## 8.6.3
 - Tutorial: fixed the app freezing with the processor and memory at 100% when the tour opens the Appearance tab. Every effect card in the animated background list used to start its own live preview at once, so dozens of moving scenes ran together. A card now plays its preview only while the pointer is over it or while it is the selected effect, and the others show a still icon.
 - Tutorial: fixed the highlight frame and the cursor landing away from the thing they point at. The cursor position was worked out only once, before the settings window finished opening, so it stayed at the old place. The cursor and the frame now follow their target all the time, and the frame keeps up with it quickly instead of lagging behind.
