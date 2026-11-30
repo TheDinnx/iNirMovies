@@ -1,4 +1,4 @@
-param([switch]$Launch)
+param([switch]$Launch, [switch]$Notify)
 
 $ErrorActionPreference = 'Stop'
 
@@ -48,6 +48,16 @@ $shortcut.IconLocation = (Join-Path $target $exeName) + ',0'
 $shortcut.Description = 'iNir Movies'
 $shortcut.Save()
 
+$desktopDir = [Environment]::GetFolderPath('Desktop')
+if ($desktopDir -and (Test-Path $desktopDir)) {
+    $desktopShortcut = $shell.CreateShortcut((Join-Path $desktopDir 'iNir Movies.lnk'))
+    $desktopShortcut.TargetPath = Join-Path $target $exeName
+    $desktopShortcut.WorkingDirectory = $target
+    $desktopShortcut.IconLocation = (Join-Path $target $exeName) + ',0'
+    $desktopShortcut.Description = 'iNir Movies'
+    $desktopShortcut.Save()
+}
+
 New-Item -Path $uninstallKey -Force | Out-Null
 $uninstallCommand = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $target 'uninstallApp.ps1') + '"'
 Set-ItemProperty -Path $uninstallKey -Name 'DisplayName' -Value 'iNir Movies'
@@ -63,4 +73,8 @@ Write-Host "Installed iNir Movies $version. Launch it from the Start Menu."
 
 if ($Launch) {
     Start-Process -FilePath (Join-Path $target $exeName) -WorkingDirectory $target
+}
+
+if ($Notify) {
+    $null = (New-Object -ComObject WScript.Shell).Popup("iNir Movies was updated to $version. Open it from the Start Menu or the desktop.", 0, 'iNir Movies', 64)
 }

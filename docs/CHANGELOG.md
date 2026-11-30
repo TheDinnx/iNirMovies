@@ -1,11 +1,40 @@
 # Changelog
 
+## 8.6.7
+- Music: Shuffle, Repeat and Play on start buttons inside the music window, saved between runs.
+- Channels: a live countdown for channel files with a timer, and a clear message when the subscription ends asking you to add your own channels file.
+- Windows: fixed the window disappearing after closing and opening the app.
+- Windows: shortcuts named iNir Admin and iNir Movies on the desktop and in the Start Menu.
+- Admin: fixes for channel file timers.
+- Posters: the IMDb number and the like and close buttons are always visible, on every theme.
+- Release: nested project folders and archives are never uploaded to the build repository.
+- Music: no empty area in the music window when there are no songs, and no light patch at its corners.
+- Guide: the music step has a headphones icon and no icon repeats between steps.
+- Windows: the app draws at 100% and UI scale goes from 70% to 150% with its percentage shown.
+- File manager: the Windows file window is used on Windows, including for own songs and in iNir Admin. Linux keeps a file manager made for the app and the admin.
+- Channels: a Type button replaces the tag on the channel pictures.
+- Guide: full step titles, and pointers for the channels, music, library and guide controls steps.
+- Release: bump the app and updater to 8.6.7.
+
+## 8.6.5
+- Music: new setting Play music when the app opens. It starts the last song you played, or the first song, each time the app opens.
+- Music: songs now play through another installed player when the audio module and mpv are missing, and a song that Qt cannot play is retried with the fallback.
+- Build: the audio module PySide6-Addons is now part of the requirements and is checked before every build.
+- Release: compiled files are no longer committed to the repository and are published only as release assets.
+- Release: bump the app and updater to 8.6.5.
+
 ## 8.6.4
 - Admin: cover and channel images in the music list and the add form now show whole and transparent, the way channel logos look in the app. They are no longer cropped to a filled square, and the tinted box shows only while no image is loaded.
 - Music: the music button now always shows next to the cast button instead of hiding when no songs were assigned or the audio module was missing. With no songs the window says so, and when the audio module is missing it explains that.
 - Music: fixed "Music playback is not available in this build because the audio module is missing". The app was built with PySide6-Essentials only, which has no audio module. The build now also installs PySide6-Addons, the Linux workflow gets the sound libraries it needs, and the Arch package depends on libpulse.
 - Music: you can now add your own songs from your device with the plus button in the music window, and remove them with the trash button. They are kept on the device and play together with the songs from the admin panel.
 - Admin: a new command named Own songs in the Restrictions page lets you allow or block adding own songs for everyone or for one device. Turning off Music still hides everything.
+- Music: when the audio module cannot be loaded, songs now play through mpv, the same player the app uses for video (bundled with the Windows build), with play, pause, seek and volume working as before. The music window shows the real reason on one extra line when neither the audio module nor mpv is available, and the import error is written to wrapper.log.
+- Build: PySide6.QtMultimedia and PySide6.QtNetwork are now listed as hidden imports of the app executable so PyInstaller always bundles them.
+- Startup: opening the app a second time while the first copy is still starting no longer launches another copy. The second launch closes by itself and the running window is brought to the front, restored if it was minimized. iNir Admin behaves the same.
+- Admin on Windows: the executable is now named iNirAdmin.exe, without a space, and the release zip folder is iNirAdmin. The name people see in the shortcut, the window, Task Manager and the file properties is still iNir Admin.
+- Themes: the remove, favorite and info icons on poster cards and the IMDb rating number beside the IMDb badge were almost invisible on light themes, because they used the theme text color on a dark overlay. They are now always white. The close icon of the zoomed image now picks black or white from the color behind it, and the Applied successfully and Copied messages use white text.
+- Updater (Windows): the app no longer starts itself again after an update. It closes, the new version is installed, and a small message tells you the update is done so you can open iNir Movies yourself from the Start Menu or the desktop. The update window now says so instead of promising an automatic restart. Linux keeps starting the new version by itself.
 - Release: bumped the app and updater to 8.6.4.
 
 ## 8.6.3

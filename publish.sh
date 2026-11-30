@@ -39,6 +39,12 @@ else
     git remote add origin "https://github.com/$repo.git"
 fi
 
+touch .gitignore
+for pattern in "dist/*" "!dist/.gitkeep" "build/" "iNirMovies-linux.tar.gz" "iNirMovies-windows.zip" "SHA256SUMS"; do
+    grep -qxF -- "$pattern" .gitignore || printf '%s\n' "$pattern" >> .gitignore
+done
+git rm -r -q --cached --ignore-unmatch -- dist/iNirMovies dist/iNirMovies.exe dist/tools build >/dev/null 2>&1 || true
+
 commits=(
     ".gitignore|chore(git): ignore build output and release binaries"
     "VERSION|chore(release): bump version to $version"
@@ -79,6 +85,7 @@ for entry in "${commits[@]}"; do
 done
 
 git add -A
+git reset -q -- dist/iNirMovies dist/iNirMovies.exe dist/tools build >/dev/null 2>&1 || true
 if ! git diff --cached --quiet; then
     git commit -q -m "chore: sync remaining files"
 fi
