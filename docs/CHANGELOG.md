@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.7.0
+- Windows: smoother app with Direct3D 11, the high performance graphics card and steadier frames, with every effect kept.
+- Music: your own songs sync to your other devices through your account.
+- Music: the Linux file window no longer overlaps the music window, and the music window has clean rounded corners and a new music icon.
+- Channels: a Type button to switch between All, Admin, My file and My link, a time left button with Arabic words, and no white flashes on glass panels.
+- Admin: a new channels file no longer disappears, and files are deleted only after the change is published.
+- Music: the heart, an Only my songs button and a clear button now live inside the search field, with pointers and a highlight.
+- File window: the parent folder button is visible on light themes.
+- Build: iNirAdmin.exe is tested and built without the old iNir Admin.exe getting in the way.
+
 ## 8.6.7
 - Music: Shuffle, Repeat and Play on start buttons inside the music window, saved between runs.
 - Channels: a live countdown for channel files with a timer, and a clear message when the subscription ends asking you to add your own channels file.
