@@ -8,3 +8,5 @@ SHA256SUMS
 dist/*
 !dist/.gitkeep
 /iNirMovies
+iNirMovies-linux.tar.gz
+iNirMovies-windows.zip
