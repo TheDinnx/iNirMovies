@@ -55,7 +55,7 @@ commits=(
     "packaging/linux/io.inirmovies.app.desktop|feat(linux): add desktop entry"
     "packaging/linux/installApp.sh|feat(linux): add user-level install script"
     "packaging/linux/uninstallApp.sh|feat(linux): add uninstall script"
-    "packaging/windows/installApp.ps1|feat(windows): add a Launch switch so updates can restart the app"
+    "packaging/windows/installApp.ps1|fix(windows): updates install without restarting the app"
     "packaging/windows/uninstallApp.ps1|feat(windows): add uninstaller with Apps and Features entry"
     "packaging/windows/Install.bat|feat(windows): add double-click install launcher"
     "packaging/windows/Uninstall.bat|feat(windows): add double-click uninstall launcher"

@@ -1,4 +1,4 @@
-param([switch]$Launch, [switch]$Notify)
+param([switch]$Notify)
 
 $ErrorActionPreference = 'Stop'
 
@@ -70,10 +70,6 @@ Set-ItemProperty -Path $uninstallKey -Name 'NoModify' -Value 1 -Type DWord
 Set-ItemProperty -Path $uninstallKey -Name 'NoRepair' -Value 1 -Type DWord
 
 Write-Host "Installed iNir Movies $version. Launch it from the Start Menu."
-
-if ($Launch) {
-    Start-Process -FilePath (Join-Path $target $exeName) -WorkingDirectory $target
-}
 
 if ($Notify) {
     $null = (New-Object -ComObject WScript.Shell).Popup("iNir Movies was updated to $version. Open it from the Start Menu or the desktop.", 0, 'iNir Movies', 64)

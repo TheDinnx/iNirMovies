@@ -8,8 +8,7 @@
 - Admin: fixes for channel file timers.
 - Posters: the IMDb number and the like and close buttons are always visible, on every theme.
 - Release: nested project folders and archives are never uploaded to the build repository.
-- Music: no empty area in the music window when there are no songs, and no light patch at its corners.
-- Guide: the music step has a headphones icon and no icon repeats between steps.
+- Music: no empty area in the music window when there are no songs, and a headphones icon for music.
 - Windows: the app draws at 100% and UI scale goes from 70% to 150% with its percentage shown.
 - File manager: the Windows file window is used on Windows, including for own songs and in iNir Admin. Linux keeps a file manager made for the app and the admin.
 - Channels: a Type button replaces the tag on the channel pictures.
