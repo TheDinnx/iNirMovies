@@ -1,4 +1,4 @@
-param([switch]$Notify)
+param([switch]$Notify, [switch]$Launch)
 
 $ErrorActionPreference = 'Stop'
 
@@ -19,6 +19,9 @@ if (Test-Path $versionFile) {
     $version = (Get-Content $versionFile -Raw).Trim()
 }
 
+if ($Notify) {
+    Wait-Process -Name 'iNirMovies' -Timeout 20 -ErrorAction SilentlyContinue
+}
 Get-Process -Name 'iNirMovies' -ErrorAction SilentlyContinue | Stop-Process -Force
 
 $srcTools = Join-Path $srcDir 'tools'
@@ -26,6 +29,7 @@ if (-not (Test-Path (Join-Path $srcTools 'mpv\mpv.exe'))) {
     throw 'The tools folder (bash and mpv) was not found next to the installer. Extract the whole zip first.'
 }
 
+$firstInstall = -not (Test-Path (Join-Path $target $exeName))
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 $oldTools = Join-Path $target 'tools'
 if (Test-Path $oldTools) {
@@ -48,15 +52,19 @@ $shortcut.IconLocation = (Join-Path $target $exeName) + ',0'
 $shortcut.Description = 'iNir Movies'
 $shortcut.Save()
 
-$desktopDir = [Environment]::GetFolderPath('Desktop')
-if ($desktopDir -and (Test-Path $desktopDir)) {
-    $desktopShortcut = $shell.CreateShortcut((Join-Path $desktopDir 'iNir Movies.lnk'))
-    $desktopShortcut.TargetPath = Join-Path $target $exeName
-    $desktopShortcut.WorkingDirectory = $target
-    $desktopShortcut.IconLocation = (Join-Path $target $exeName) + ',0'
-    $desktopShortcut.Description = 'iNir Movies'
-    $desktopShortcut.Save()
+$desktopMarker = Join-Path $target 'desktopShortcut.done'
+if ($firstInstall -and -not (Test-Path $desktopMarker)) {
+    $desktopDir = [Environment]::GetFolderPath('Desktop')
+    if ($desktopDir -and (Test-Path $desktopDir)) {
+        $desktopShortcut = $shell.CreateShortcut((Join-Path $desktopDir 'iNir Movies.lnk'))
+        $desktopShortcut.TargetPath = Join-Path $target $exeName
+        $desktopShortcut.WorkingDirectory = $target
+        $desktopShortcut.IconLocation = (Join-Path $target $exeName) + ',0'
+        $desktopShortcut.Description = 'iNir Movies'
+        $desktopShortcut.Save()
+    }
 }
+Set-Content -Path $desktopMarker -Value '1'
 
 New-Item -Path $uninstallKey -Force | Out-Null
 $uninstallCommand = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $target 'uninstallApp.ps1') + '"'

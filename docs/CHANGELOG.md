@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.7.1
+- Themes: Retro CRT and Retro CRT Cyan with their own font, split pink and cyan headings, purple glow and falling pixel stars, a new Retro CRT effect, and import of a theme from your own CSS file.
+- Music: the heart, an Only my songs button and a clear button now live inside the search field, with pointers and a highlight.
+- File window: the parent folder button is visible on light themes.
+- Windows update: the desktop shortcut is created only once.
+
 ## 8.7.0
 - Windows: smoother app with Direct3D 11, the high performance graphics card and steadier frames, with every effect kept.
 - Music: your own songs sync to your other devices through your account.
@@ -8,6 +14,8 @@
 - Admin: a new channels file no longer disappears, and files are deleted only after the change is published.
 - Music: the heart, an Only my songs button and a clear button now live inside the search field, with pointers and a highlight.
 - File window: the parent folder button is visible on light themes.
+- Windows update: no automatic restart even from older versions, and the desktop shortcut is created only once.
+- Themes: Retro CRT and Retro CRT Cyan, a new Retro CRT effect, and import of a theme from your own CSS file.
 - Build: iNirAdmin.exe is tested and built without the old iNir Admin.exe getting in the way.
 
 ## 8.6.7
